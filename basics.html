@@ -55,16 +55,37 @@
 .micro-head{padding:12px 0;border-top:1px solid #e5e9f2}
 #next-step:disabled{opacity:.45;cursor:not-allowed}
 
+</style><style>
+/* Single-level site navigation and in-content tabs: no nested sidebars or iframe. */
+.site-sections{display:grid;gap:5px;margin-top:8px}
+.site-sections a{display:block;text-decoration:none;color:#bac5d6;border-radius:10px;text-align:left;padding:11px 12px;font-weight:650;font-size:14px}
+.site-sections a:hover,.site-sections a.current{color:#fff;background:#293044}
+.site-sections a:focus-visible{outline:2px solid #8b82ff;outline-offset:2px}
+.basic-header{margin-bottom:12px}
+.basic-header h1{margin:0;font-size:28px;line-height:1.3}
+.basic-header p{margin:4px 0 0;color:var(--muted)}
+.basic-tabs-title{font-size:12px;color:var(--muted);font-weight:700;margin:14px 0 6px}
+.main-content>.navbox{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.main-content>.navbox .nav{background:#fff;color:#42526c;border:1px solid var(--line);text-align:center;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:650}
+.main-content>.navbox .nav:hover,.main-content>.navbox .nav.active{background:var(--primary);color:white;border-color:var(--primary)}
+@media(max-width:700px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;padding:12px}.side-sub,.side-progress,.tip{display:none}.site-sections{display:flex;gap:5px;overflow:auto}.site-sections a{white-space:nowrap;font-size:12px}.main-content{padding:18px}.main-content>.navbox .nav{font-size:12px;padding:9px 11px}}
 </style></head><body>
 <div class="app">
 <aside class="side">
- <div class="brand"><div class="mark">Py</div><div><b>PyCode Gym</b><small>Learning by doing</small></div></div>
- <div class="side-sub">零基础 → LeetCode → PyTorch<br>每一关都要自己动手。</div>
- <div class="navbox"><button class="nav active" data-view="dashboard">⌂　学习总览</button><button class="nav" data-view="curriculum">▦　分类引导训练</button><button class="nav" data-view="reference">⌕　知识与语法手册</button><button class="nav" data-view="visual">◉　算法 / Tensor 可视化</button><button class="nav" data-view="playground">⌘　Python 实验室</button><button class="nav" data-view="review">↻　复习与掌握度</button></div>
- <div class="side-progress"><div class="between"><span>课程完成度</span><b id="progress-label">0%</b></div><div class="progress"><div id="progress-bar"></div></div><small>进度自动保存在本机浏览器</small></div>
- <div class="tip">学习原则<br><strong>先观察 → 再猜 → 亲自写 → 纠错 → 解释原因</strong><br>解析永远不会自动消失。</div>
+<div class="brand"><div class="mark">Py</div><div><b>PyCode Gym</b><small>HOT100 · PRACTICE</small></div></div>
+<div class="side-sub">Python 基础与算法练习是并列的学习模块。默认进入 Hot100，基础课程随时回顾。</div>
+<nav class="site-sections" aria-label="PyCode Gym 主导航">
+<a href="./index.html?view=home">⌂ 学习首页</a>
+<a href="./index.html?view=hot">◎ LeetCode Hot100</a>
+<a href="./index.html?view=torch">◇ PyTorch 模块实战</a>
+<a href="./index.html?view=loss">∑ Loss & 训练实战</a>
+<a href="./basics.html" class="current" aria-current="page">↩ Python 基础课程</a>
+<a href="./index.html?view=progress">✓ 复习 / 进度</a>
+</nav>
+<div class="side-progress"><div class="between"><span>基础课程完成度</span><b id="progress-label">0%</b></div><div class="progress"><div id="progress-bar"></div></div><small>学习进度保存在当前浏览器</small></div>
+<div class="tip">这是一门独立课程，不再嵌套第二层页面。使用右侧顶部的分类标签切换知识手册、练习或可视化。</div>
 </aside>
-<main class="main"><header class="top"><span id="crumb">学习总览</span><div class="top-actions"><span class="pill">零基础模式</span><button id="help-btn" class="button subtle">使用说明</button></div></header><div class="main-content">
+<main class="main"><header class="top"><span id="crumb">学习总览</span><div class="top-actions"><span class="pill">零基础模式</span><button id="help-btn" class="button subtle">使用说明</button></div></header><div class="main-content"><div class="basic-header"><h1>Python 基础课程</h1><p>独立学习模块 · 从语法概念到算法与 Tensor 练习</p></div><div class="basic-tabs-title">课程内导航</div><div class="navbox"><button class="nav active" data-view="dashboard">⌂　学习总览</button><button class="nav" data-view="curriculum">▦　分类引导训练</button><button class="nav" data-view="reference">⌕　知识与语法手册</button><button class="nav" data-view="visual">◉　算法 / Tensor 可视化</button><button class="nav" data-view="playground">⌘　Python 实验室</button><button class="nav" data-view="review">↻　复习与掌握度</button></div>
 <section id="dashboard" class="view active"><div class="hero"><div class="eyebrow">PRACTICE-DRIVEN LEARNING</div><h1>把每一个 Python 符号<br>变成你会用的工具。</h1><p>不是读完答案就算学会。每一章从零讲清语法、参数、返回值，再通过预测、填空、纠错和运行形成肌肉记忆。</p><button id="resume" class="button primary">开始 / 继续引导学习　→</button></div><div class="statgrid"><div class="stat"><small>学习模块</small><strong id="stat-modules">—</strong><span>分门别类</span></div><div class="stat"><small>完整课程</small><strong id="stat-lessons">—</strong><span>由浅入深</span></div><div class="stat"><small>练习关卡</small><strong id="stat-tasks">—</strong><span>动手完成</span></div><div class="stat"><small>已完成关卡</small><strong id="stat-done">0</strong><span>本地保存</span></div></div><div class="heading"><h2>推荐路线</h2><p>没有学过 Python 的话，按顺序完成基础语法，再进入算法和深度学习。</p></div><div class="roadmap" id="roadmap"></div></section>
 <section id="curriculum" class="view"><div id="catalog"><div class="heading"><h1>分类引导训练</h1><p>分模块、分章节学习。每节包含细致讲解、语法拆解、动手练习和解析。</p></div><div class="filter-row"><label class="search-label">搜索课程<input id="course-search" placeholder="搜索：range / 字典 / BFS / Conv2d..." /></label><label class="filter-label">筛选<select id="course-filter"><option value="all">全部章节</option><option value="todo">尚未完成</option><option value="done">已完成</option></select></label></div><div id="modules"></div></div><div id="lesson-screen" hidden></div></section>
 <section id="reference" class="view"><div class="heading"><h1>知识与语法手册</h1><p>碰到不认识的函数、参数、符号，随时查。这里会展示课程涉及的代码模板和使用注意事项。</p></div><div class="filter-row"><input id="ref-search" class="search-box" placeholder="搜索关键词：append、lambda、softmax、二分、shape..." /></div><div id="references" class="ref-grid"></div></section>
