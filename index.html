@@ -56,13 +56,32 @@
 <section id="torch" class="view"><div class="sectionheading"><h1>PyTorch 模块实战</h1><p>不只背 <code>nn.Linear</code>，而是学会判断形状、参数含义、forward 数据流和模块组合。支持任务式代码补全及结构检查。</p></div><div class="tasklayout"><div id="torchList" class="tasklist"></div><div id="torchPanel" class="taskpanel"></div></div></section>
 <section id="loss" class="view"><div class="sectionheading"><h1>损失函数与训练实战</h1><p>从任务和数据 shape 出发，学习什么时候用 CE / BCE / MSE / Dice、输入是否需要 sigmoid、reduction / dim 有什么区别。</p></div><div class="tasklayout"><div id="lossList" class="tasklist"></div><div id="lossPanel" class="taskpanel"></div></div></section>
 <section id="notes" class="view"><div class="sectionheading"><h1>Python 基础课程与语法回顾</h1><p>完整基础课程已集成在当前学习平台中。默认直接学习课程，做 Hot100 时也可切换到常用语法速查；不会跳转到其他网站或标签页。</p></div>
-<div class="toolbar" role="group" aria-label="选择基础学习模式" style="margin:16px 0;display:flex;gap:10px;flex-wrap:wrap">
-<button type="button" id="showBasicsCourse" class="primary" aria-pressed="true">📚 完整基础课程</button>
-<button type="button" id="showBasicsQuick" class="outline" aria-pressed="false">⚡ 做题语法速查</button></div>
-<div id="embeddedBasicsArea"><div class="notice" style="margin-bottom:12px">保留原版 Python 基础课程的完整目录、练习、编辑器和讲解。课程在下方直接操作；左侧仍然是 Hot100 主站导航。</div>
-<iframe id="embeddedBasicsFrame" title="PyCode Gym Python 基础互动课程" loading="lazy" data-src="basics.html" style="width:100%;height:max(640px,calc(100vh - 160px));min-height:640px;display:block;border:1px solid #dfe5ee;border-radius:14px;background:#f6f7fa" allow="clipboard-read;clipboard-write"></iframe>
+<style>
+/* Resilient inline basics switch: works even if the main JS application fails. */
+#notes .basics-switch{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#notes .basics-switch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#notes .basics-switch label{display:inline-block;cursor:pointer;padding:11px 16px;border-radius:10px;border:1px solid var(--border,#dfe5ee);font-weight:700;color:var(--ink,#182237);background:var(--surface,#fff);user-select:none}
+#notes #basicsModeCourse:checked~.basics-switch label[for="basicsModeCourse"],
+#notes #basicsModeQuick:checked~.basics-switch label[for="basicsModeQuick"]{background:var(--blue,#514be4);color:#fff;border-color:var(--blue,#514be4)}
+#notes #basicsModeCourse:focus-visible~.basics-switch label[for="basicsModeCourse"],
+#notes #basicsModeQuick:focus-visible~.basics-switch label[for="basicsModeQuick"]{outline:3px solid #7f89f7;outline-offset:2px}
+#notes #embeddedBasicsArea,#notes #quickReviewArea{display:none}
+#notes #basicsModeCourse:checked~#embeddedBasicsArea{display:block}
+#notes #basicsModeQuick:checked~#quickReviewArea{display:block}
+#notes #embeddedBasicsFrame{display:block;width:100%;height:760px;max-height:80vh;min-height:560px;border:1px solid #dfe5ee;border-radius:14px;background:#f6f7fa}
+@media(max-width:760px){#notes #embeddedBasicsFrame{height:75vh;min-height:480px}}
+</style>
+<input type="radio" name="basics-learning-mode" id="basicsModeCourse" checked>
+<input type="radio" name="basics-learning-mode" id="basicsModeQuick">
+<div class="basics-switch" role="group" aria-label="选择基础学习模式">
+<label for="basicsModeCourse">📚 完整基础课程</label>
+<label for="basicsModeQuick">⚡ 做题语法速查</label>
 </div>
-<div id="quickReviewArea" hidden><p style="margin:0 0 12px;color:var(--muted)">搜索算法题里常用的 Python 语法，展开查看示例、返回值和常见错误。</p><input class="wideinput" id="noteSearch" placeholder="搜索 get、sorted、range、copy、lambda、class..."><div id="noteList" class="notelist"></div></div>
+<div id="embeddedBasicsArea">
+<div class="notice" style="margin-bottom:12px">基础课程在下方直接操作，不再打开新页面。课程在内部滚动；做题时可以随时切换到语法速查。</div>
+<iframe id="embeddedBasicsFrame" title="PyCode Gym Python 基础互动课程" src="./basics.html" loading="eager" allow="clipboard-read;clipboard-write"></iframe>
+</div>
+<div id="quickReviewArea"><p style="margin:0 0 12px;color:var(--muted)">搜索算法题里常用的 Python 语法，展开查看示例、返回值和常见错误。</p><input class="wideinput" id="noteSearch" placeholder="搜索 get、sorted、range、copy、lambda、class..."><div id="noteList" class="notelist"></div></div>
 </section>
 <section id="progress" class="view"><div class="sectionheading"><h1>复习与学习记录</h1><p>仅通过测试的“独立实现”记为掌握；看完讲解、填对一行都不会被当作独立会写。</p></div><div id="progressPanel"></div><div class="backup-panel"><h2>学习记录备份与恢复</h2><p>当前浏览器会自动保存进度和代码草稿。清理浏览器数据、更换浏览器或切换网站地址前，请先导出完整备份；新网址可导入旧备份继续学习。</p><div class="toolbar"><button class="primary" id="exportAll">下载完整备份（含代码草稿）</button><button class="outline" id="importAll">从备份恢复</button><input type="file" id="importAllFile" accept=".json,application/json" hidden></div><div id="backupStatus" role="status"></div></div><button class="outline" id="exportProgress">仅导出答题进度（旧格式）</button> <button class="danger" id="resetProgress">清空 V7 学习进度</button></section>
 </div></div></div>
@@ -2489,21 +2508,4 @@ $('exportAll').addEventListener('click',()=>{try{const data=snapshot(),blob=new 
 $('importAll').addEventListener('click',()=>{$('importAllFile').click()});
 $('importAllFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>10*1024*1024)throw Error('文件超过 10 MB');const data=JSON.parse(await f.text());let records; if(data.format==='pycode-gym-backup'&&data.version===2&&data.records&&typeof data.records==='object'&&!Array.isArray(data.records)){records=data.records}else if(data&&typeof data==='object'&&!Array.isArray(data)&&data.stages&&data.completed){records={'pygym-v7':JSON.stringify(data)}}else{throw Error('不是本站支持的备份格式')}const entries=Object.entries(records);if(entries.some(([k,v])=>!hasKey(k)||typeof v!=='string'))throw Error('备份内容包含非预期字段');if(!confirm(`准备恢复 ${entries.length} 项记录，将覆盖当前相同名称的数据。建议先导出当前记录。确认继续？`))return;for(const [k,v] of entries)localStorage.setItem(k,v);message('恢复成功，正在刷新页面…');location.reload()}catch(e){message('恢复失败：'+e.message,true)}finally{e.target.value=''}});
 })();
-<script>
-/* In-page foundational Python course: separate frame isolates legacy CSS and JS while retaining same-origin storage. */
-(function(){
- const course=document.getElementById('showBasicsCourse'),quick=document.getElementById('showBasicsQuick');
- const courseArea=document.getElementById('embeddedBasicsArea'),quickArea=document.getElementById('quickReviewArea');
- const frame=document.getElementById('embeddedBasicsFrame');
- function show(which){
-   const full=which==='course';
-   courseArea.hidden=!full; quickArea.hidden=full;
-   course.className=full?'primary':'outline';quick.className=full?'outline':'primary';
-   course.setAttribute('aria-pressed',String(full));quick.setAttribute('aria-pressed',String(!full));
-   if(full && !frame.getAttribute('src'))frame.src=frame.getAttribute('data-src');
- }
- course.addEventListener('click',()=>show('course'));
- quick.addEventListener('click',()=>show('quick'));
- show('course');
-})();
-</script></body></html>
+</body></html>
