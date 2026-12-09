@@ -1,23 +1,28 @@
-# PyCode Gym · Hot100 + PyTorch 交互学习平台
+# PyCode Gym · Hot100 全题交互训练平台
 
-已经将此前 Online Ready 版本的主课程及基础语法课程直接上传到本仓库。为降低 GitHub Pages 部署时的依赖错误，两个 HTML 页面均已内联所需 CSS 和 JavaScript，不再依赖本地项目的其他源码文件。
+在线网站：<https://dr-nanmu.github.io/pycode-gym/>
 
-## 在线使用
+## 当前课程范围
 
-在仓库页面打开 **Settings → Pages**，将 **Build and deployment** 的 Source 设为 **Deploy from a branch**，Branch 设为 **main**，Folder 设为 **/(root)**，点击 **Save**。
+- **LeetCode Hot100：100 / 100 道**已接入统一五阶段课程：算法概念、逐行执行跟踪、关键表达式填空、多处 TODO 骨架补全、独立编写及浏览器内 Python 测试。
+- 以前完成的 **40 道重点题保留**，另补齐 **60 道课程、164 组新测试数据**。新增课程全部提供参考实现、至少三处骨架 TODO、针对该实现的时间/空间复杂度解释、前置语法及算法知识。
+- 继续保留 Python 基础语法、PyTorch 模块与 Loss 课程、学习进度及草稿本地保存、JSON 导出与导入。
 
-Pages 构建成功后，站点地址应为： https://dr-nanmu.github.io/pycode-gym/
+## 网页操作
 
-- `index.html`: Hot100、PyTorch、Loss、算法知识点与执行轨迹、独立编程训练。
-- `basics.html`: Python 基础语法交互课程。
+打开上方站点，进入「LeetCode Hot100」，按专题和难度选择题目，建议按第一关到第五关循序完成。
 
-## 进度迁移与保存
+部分链表、二叉树、Trie、LRU、最小栈、数据流中位数等题采用**网页友好的输入输出接口**，例如以列表表示链表节点或以操作列表表示类调用。算法核心被保留，但 **不能把网页训练函数直接当作 LeetCode 原题接口提交**。每题会注明适配差异；原题的 Node/Class 接口和隐藏测试仍以 LeetCode 为准。
 
-- 学习记录和草稿保存于当前网站的 `localStorage`，同一域名、同一浏览器下重新打开一般会保留。
-- 网站提供 JSON 备份/恢复功能。切换到 GitHub Pages 域名前，请在旧版导出学习进度，然后在新网址导入。
-- GitHub Pages 不会自动在多个设备间同步进度；跨设备实时同步还需后续接入账号与云端数据库。
-- 浏览器中的 Python 执行环境依赖网络首次加载 Pyodide。
+## 运行限制
 
-## 维护
+- 代码测试使用浏览器中按需加载的 Pyodide，首次判题需联网。
+- 测试均是本项目的公开样例，不代表通过 LeetCode 全部隐藏测试。
+- 部分执行跟踪只展示预设案例的前 90 步，而非无限步数或任意输入的通用调试器。
+- 学习进度保存在当前站点浏览器的 localStorage；请在换设备、浏览器或清理缓存之前通过「复习/进度」导出 JSON 备份。**目前不支持跨设备自动同步**。
 
-后续修改本仓库的网页文件会更新部署站点。**这是静态网站，尚无后台服务器或账号系统。**
+## GitHub Pages 部署
+
+该仓库使用 `main` 分支根目录部署。进入 **Settings → Pages**，Source 设置为 **Deploy from a branch**，Branch 选 **main**，目录选 **/(root)**。
+
+主页面 `index.html` 内联基础课程数据、样式和应用主程序；新增六批训练模块由 `hot100_extension_1.js` 至 `hot100_extension_6.js` 提供。请勿删除这些脚本，它们必须与 `index.html` 一起部署。
