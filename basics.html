@@ -82,7 +82,7 @@
 <a href="./basics.html" class="current" aria-current="page">↩ Python 基础课程</a>
 <a href="./index.html?view=progress">✓ 复习 / 进度</a>
 </nav>
-<div class="side-progress"><div class="between"><span>基础课程完成度</span><b id="progress-label">0%</b></div><div class="progress"><div id="progress-bar"></div></div><small>学习进度保存在当前浏览器</small></div>
+<div class="side-progress"><div class="between"><span>基础课程完成度</span><b id="progress-label">0%</b></div><div class="progress"><div id="progress-bar"></div></div><small id="basicsSaveHealth" role="status" aria-live="polite">正在检查进度自动保存…</small></div>
 <div class="tip">这是一门独立课程，不再嵌套第二层页面。使用右侧顶部的分类标签切换知识手册、练习或可视化。</div>
 </aside>
 <main class="main"><header class="top"><span id="crumb">学习总览</span><div class="top-actions"><span class="pill">零基础模式</span><button id="help-btn" class="button subtle">使用说明</button></div></header><div class="main-content"><div class="basic-header"><h1>Python 基础课程</h1><p>独立学习模块 · 从语法概念到算法与 Tensor 练习</p></div><div class="basic-tabs-title">课程内导航</div><div class="navbox"><button class="nav active" data-view="dashboard">⌂　学习总览</button><button class="nav" data-view="curriculum">▦　分类引导训练</button><button class="nav" data-view="reference">⌕　知识与语法手册</button><button class="nav" data-view="visual">◉　算法 / Tensor 可视化</button><button class="nav" data-view="playground">⌘　Python 实验室</button><button class="nav" data-view="review">↻　复习与掌握度</button></div>
@@ -6547,7 +6547,7 @@ let opened=null,step=0,reveal=false,answered=false,wasCorrect=false;
 const $=(id)=>document.getElementById(id);
 const h=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escCode=s=>h(s);
-function store(){try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch{}}
+function store(){try{localStorage.setItem(STORAGE,JSON.stringify(state));window.dispatchEvent(new Event('pygym:data-changed'))}catch(e){window.PyGymSafety?.reportError(e.message)}}
 function finished(l){return [0,1,2].every(i=>state.completed[l.id+':'+i])}
 function doneCount(){return Object.keys(state.completed).filter(k=>state.completed[k]===true&&!k.includes(':micro:')).length}
 function go(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===view));const titles={dashboard:'学习总览',curriculum:'分类引导训练',reference:'知识与语法手册',visual:'算法 / Tensor 可视化',playground:'Python 实验室',review:'复习与掌握度'};$('crumb').textContent=titles[view]||view;if(view==='curriculum') renderCatalog();if(view==='review')renderReview();if(view==='reference')renderReferences();window.scrollTo({top:0,behavior:'smooth'})}
@@ -6685,4 +6685,4 @@ const d=Number($('shape-dim').value);const shape=[2,3,4];shape.splice(d<0?shape.
 updateStats();renderRoad();renderCatalog();
 })();
 
-</script></body></html>
+</script><script src="./safety_net.js?v=1"></script></body></html>
