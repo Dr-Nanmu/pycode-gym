@@ -2521,9 +2521,14 @@ $('importAll').addEventListener('click',()=>{$('importAllFile').click()});
 $('importAllFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>10*1024*1024)throw Error('文件超过 10 MB');const data=JSON.parse(await f.text());let records; if(data.format==='pycode-gym-backup'&&data.version===2&&data.records&&typeof data.records==='object'&&!Array.isArray(data.records)){records=data.records}else if(data&&typeof data==='object'&&!Array.isArray(data)&&data.stages&&data.completed){records={'pygym-v7':JSON.stringify(data)}}else{throw Error('不是本站支持的备份格式')}const entries=Object.entries(records);if(entries.some(([k,v])=>!hasKey(k)||typeof v!=='string'))throw Error('备份内容包含非预期字段');if(!confirm(`准备恢复 ${entries.length} 项记录，将覆盖当前相同名称的数据。建议先导出当前记录。确认继续？`))return;for(const [k,v] of entries)localStorage.setItem(k,v);message('恢复成功，正在刷新页面…');location.reload()}catch(e){message('恢复失败：'+e.message,true)}finally{e.target.value=''}});
 })();
 </script><script>
-/* Resume direct navigation from the basics module into a main-site section. */
+/* One-shot deep link from the Basics module: refresh always starts on Home. */
 (function(){
- const desired=new URLSearchParams(window.location.search).get('view');
+ const url=new URL(window.location.href);
+ const desired=url.searchParams.get('view');
+ if(desired!==null){
+   url.searchParams.delete('view');
+   window.history.replaceState(null,'',url.pathname+url.search+url.hash);
+ }
  const valid=['home','hot','torch','loss','progress'];
  if(valid.includes(desired)){
    const destination=document.querySelector('.sidebar nav button[data-view="'+desired+'"]');
