@@ -2224,7 +2224,75 @@ let sample='()[]{}';
 const fixtures=['()[]{}','([)]','(',')','{[]}','', '([{}])'];
 const formatBool=v=>v===true?'True':v===false?'False':String(v);
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function linePanel(lines,line){return `<div class="trace-code" aria-label="带行号的 Python 代码">${lines.map((s,i)=>`<div class="trace-code-line ${line===i+1?'focused':''}"><span class="trace-lineno">${i+1}</span><code>${esc(s)||' '}</code>${line===i+1?'<span class="trace-arrow">← 当前执行</span>':''}</div>`).join('')}</div>`;}
+/* Display-only pretty printer for historical execution traces.
+   Preserve original trace line IDs and variable snapshots: formatting must not
+   corrupt the prerecorded step mapping or affect runnable reference solutions. */
+function splitTraceTopLevel(source,delimiter){
+ const chunks=[];let part='',depth=0,quote='',escaped=false;
+ for(const ch of source){
+   if(quote){part+=ch;if(escaped)escaped=false;else if(ch==='\\')escaped=true;else if(ch===quote)quote='';continue;}
+   if(ch==="'"||ch==='"'){quote=ch;part+=ch;continue;}
+   if('([{'.includes(ch)){depth++;part+=ch;continue;}
+   if(')]}'.includes(ch)){depth--;part+=ch;continue;}
+   if(ch===delimiter&&depth===0){chunks.push(part);part='';continue;}
+   part+=ch;
+ }
+ chunks.push(part);
+ return chunks;
+}
+function readableTraceLine(line){
+ const padding=(line.match(/^ */)||[''])[0],body=line.slice(padding.length);
+ if(!body.trim())return [line];
+ const result=[];
+ // Compound statements in the old dataset may have the body on the header line.
+ function expand(pad,statement){
+   const text=statement.trim();
+   const semis=splitTraceTopLevel(text,';').filter(x=>x.trim());
+   if(semis.length>1){
+     for(const [i,segment] of semis.entries())expand(pad,segment);
+     return;
+   }
+   if(/^(if|elif|else|for|while|def|class|try|except|finally|with)\\b/.test(text)){
+     const colon=splitTraceTopLevel(text,':');
+     if(colon.length>1&&colon.slice(1).join(':').trim()){
+       result.push(pad+colon[0].trim()+':');
+       expand(pad+'    ',colon.slice(1).join(':'));
+       return;
+     }
+   }
+   const ternaryReturn=text.match(/^return (.+?) if (.+?) else (.+)$/);
+   if(ternaryReturn){
+     result.push(pad+'if '+ternaryReturn[2]+':');
+     result.push(pad+'    return '+ternaryReturn[1]);
+     result.push(pad+'else:');
+     result.push(pad+'    return '+ternaryReturn[3]);
+     return;
+   }
+   const ternaryAssign=text.match(/^([a-zA-Z_][\\w.\\[\\]]*)\\s*=\\s*(.+?) if (.+?) else (.+)$/);
+   if(ternaryAssign){
+     result.push(pad+'if '+ternaryAssign[3]+':');
+     result.push(pad+'    '+ternaryAssign[1]+' = '+ternaryAssign[2]);
+     result.push(pad+'else:');
+     result.push(pad+'    '+ternaryAssign[1]+' = '+ternaryAssign[4]);
+     return;
+   }
+   result.push(pad+text);
+ }
+ expand(padding,body);
+ return result;
+}
+function linePanel(lines,line){
+ let formatted=[],number=0;
+ for(let i=0;i<lines.length;i++){
+   const parts=readableTraceLine(lines[i]);
+   const active=(line===i+1);
+   for(let j=0;j<parts.length;j++){
+     number++;
+     formatted.push(`<div class="trace-code-line ${active?'focused':''}"><span class="trace-lineno">${number}</span><code>${esc(parts[j])||' '}</code>${active&&j===0?'<span class="trace-arrow">← 当前执行</span>':''}</div>`);
+   }
+ }
+ return `<div class="trace-code" aria-label="带行号的 Python 代码">${formatted.join('')}</div>`;
+}
 function variablePanel(vars,changed){const list=Object.entries(vars||{}).slice(0,12);return list.length?`<div class="trace-vars">${list.map(([k,v])=>`<div class="trace-var ${Object.hasOwn(changed||{},k)?'updated':''}"><span>${esc(k)}</span><code>${esc(v)}</code></div>`).join('')}</div>`:'<p class="hint">当前尚无需要显示的局部变量，或函数已结束。</p>'}
 function chooseDesc(code,condition){const cmd=code.trim();if(condition){let v=condition.value;return v===true?`条件 <b>True</b>：进入当前判断对应的代码块（如果是 while，则继续循环）。`:v===false?`条件 <b>False</b>：跳过此判断的代码块（如果是 while，则退出这个循环）。`:'此条件在当前环境下未能安全求值，请结合变量状态查看。'}
 if(cmd.startsWith('return '))return '执行 return：将表达式的值返回给调用者，结束当前这一层函数。';
@@ -2237,7 +2305,7 @@ function genericStep(trace,step){const item=trace.steps[step];const ln=item.line
 if(cond){condHtml=`<div class="trace-condition"><div class="trace-cond-head">条件判断：<code>${esc(cond.expression)}</code> <strong class="${cond.value===true?'trace-true':'trace-false'}">${formatBool(cond.value)}</strong></div>${(cond.parts||[]).map(([k,v])=>`<div class="trace-sub"><code>${esc(k)}</code> → <strong>${esc(v)}</strong></div>`).join('')}<p>${chooseDesc(item.code,cond)}</p></div>`;}
 else condHtml=`<div class="trace-condition"><b>这一行做什么？</b><p>${chooseDesc(item.code,null)}</p></div>`;
 const returnHtml=Object.hasOwn(item,'result')?`<div class="trace-return"><b>函数返回：</b><code>${esc(item.result)}</code></div>`:'';
-return `<div class="trace-case-header"><div>真实执行输入 <code>${esc(trace.input)}</code></div><div>最终返回 <code>${esc(trace.output)}</code></div></div><div class="trace-columns"><div><h4>① 当前执行到哪一行</h4>${linePanel(trace.lines,ln)}</div><div><h4>② 这一行执行前，变量是什么</h4>${variablePanel(item.vars,item.changes)}<p class="hint">高亮变量表示刚才发生了变化。这里是执行当前高亮行<strong>之前</strong>的状态。</p>${condHtml}${returnHtml}</div></div><p class="trace-stage-help">逐行执行是通过 Python 真实运行记录生成的。单击下一步后，才能看到本行执行后的实际变化。</p>`;}
+return `<div class="trace-case-header"><div>真实执行输入 <code>${esc(trace.input)}</code></div><div>最终返回 <code>${esc(trace.output)}</code></div></div><div class="trace-columns"><div><h4>① 当前执行到哪一行</h4>${linePanel(trace.lines,ln)}</div><div><h4>② 这一行执行前，变量是什么</h4>${variablePanel(item.vars,item.changes)}<p class="hint">高亮变量表示刚才发生了变化。这里是执行当前高亮行<strong>之前</strong>的状态。</p>${condHtml}${returnHtml}</div></div><p class="trace-stage-help">代码已按易读格式展开；较早的执行记录若将多条语句写在同一行，会同时高亮展开后的语句组。单击下一步查看执行后的真实变量变化。</p>`;}
 function buildParenSteps(s){const lines=(data['20']||{}).lines||[];const steps=[],stack=[];
 const snapshot=(line,label,detail,opt={})=>steps.push({line,label,detail,index:opt.index??null,ch:opt.ch??null,stack:[...stack],before:opt.before?[...opt.before]:null,condition:opt.condition??null,parts:opt.parts||[],action:opt.action||'',result:opt.result??null});
 snapshot(1,'函数开始',`输入 s = ${JSON.stringify(s)}，这是要检查的括号字符串。`,{action:'开始检查'});
