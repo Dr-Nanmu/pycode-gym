@@ -2247,18 +2247,23 @@ function readableTraceLine(line){
  // Compound statements in the old dataset may have the body on the header line.
  function expand(pad,statement){
    const text=statement.trim();
-   const semis=splitTraceTopLevel(text,';').filter(x=>x.trim());
-   if(semis.length>1){
-     for(const [i,segment] of semis.entries())expand(pad,segment);
-     return;
-   }
-   if(/^(if|elif|else|for|while|def|class|try|except|finally|with)\\b/.test(text)){
+   // Split the top-level colon of a compound statement before splitting
+   // semicolons: in "if cond: a(); b()" both calls belong to the if body.
+   if(/^(if|elif|else|for|while|def|class|try|except|finally|with)\b/.test(text)){
      const colon=splitTraceTopLevel(text,':');
      if(colon.length>1&&colon.slice(1).join(':').trim()){
        result.push(pad+colon[0].trim()+':');
-       expand(pad+'    ',colon.slice(1).join(':'));
+       const body=colon.slice(1).join(':');
+       for(const segment of splitTraceTopLevel(body,';')){
+         if(segment.trim())expand(pad+'    ',segment);
+       }
        return;
      }
+   }
+   const semis=splitTraceTopLevel(text,';').filter(x=>x.trim());
+   if(semis.length>1){
+     for(const segment of semis)expand(pad,segment);
+     return;
    }
    const ternaryReturn=text.match(/^return (.+?) if (.+?) else (.+)$/);
    if(ternaryReturn){
@@ -2268,7 +2273,7 @@ function readableTraceLine(line){
      result.push(pad+'    return '+ternaryReturn[3]);
      return;
    }
-   const ternaryAssign=text.match(/^([a-zA-Z_][\\w.\\[\\]]*)\\s*=\\s*(.+?) if (.+?) else (.+)$/);
+   const ternaryAssign=text.match(/^([a-zA-Z_][\w.\[\]]*)\s*=\s*(.+?) if (.+?) else (.+)$/);
    if(ternaryAssign){
      result.push(pad+'if '+ternaryAssign[3]+':');
      result.push(pad+'    '+ternaryAssign[1]+' = '+ternaryAssign[2]);
