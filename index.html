@@ -1721,11 +1721,6 @@ window.PYCODE_V8_SCAFFOLDS = {
     "count": 3,
     "origin": "special"
   },
-  "283": {
-    "code": "def move_zeroes(nums):\n    slow = 0\n    for fast in range(len(nums)):\n        if nums[fast] != 0:\n            # TODO 1：把非零数写入 slow 位置\n            pass\n            # TODO 2：移动 slow 指针\n            pass\n    # TODO 3：补充循环，把剩余位置全部变为零\n    return nums",
-    "count": 3,
-    "origin": "special"
-  },
   "3": {
     "code": "def length_of_longest_substring(s):\n    seen = set()\n    left = 0\n    ans = 0\n    for right, ch in enumerate(s):\n        while ch in seen:\n            # TODO 1：移除左边字符\n            pass\n            # TODO 2：将 left 右移\n            pass\n        seen.add(ch)\n        # TODO 3：更新最大窗口长度\n        pass\n    return ans",
     "count": 3,
@@ -1741,49 +1736,19 @@ window.PYCODE_V8_SCAFFOLDS = {
     "count": 6,
     "origin": "generated"
   },
-  "560": {
-    "code": "def subarray_sum(nums, k):\n    count = {0: 1}\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        pre += x\n        # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        count[pre] = count.get(pre, 0) + 1\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 4,
-    "origin": "generated"
-  },
-  "53": {
-    "code": "def max_sub_array(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+  "20": {
+    "code": "def valid_parentheses(s):\n    pairs={')':'(',']':'[','}':'{'}\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif not stack or stack[-1]!=pairs[ch]:\n            # TODO 2：写出正确的 return 语句（不要只填一个表达式）\n            pass\n        else:\n            stack.pop()\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
     "count": 3,
     "origin": "generated"
   },
-  "56": {
-    "code": "def merge_intervals(intervals):\n    intervals.sort(key=lambda x: x[0])\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for start, end in intervals:\n        if not ans or start > ans[-1][1]:\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        else:\n            ans[-1][1] = max(ans[-1][1], end)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+  "22": {
+    "code": "def generate_parenthesis(n):\n    ans=[]\n    def dfs(path,l,r):\n        if len(path)==2*n:\n            # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            # TODO 2：写出正确的 return 语句（不要只填一个表达式）\n            pass\n        if l<n:\n            dfs(path+'(',l+1,r)\n        if r<l:\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs('',0,0)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 4,
+    "origin": "generated"
+  },
+  "33": {
+    "code": "def search_rotated(nums,target):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    while l<=r:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        if nums[m]==target:\n            return m\n        if nums[l]<=nums[m]:\n            if nums[l]<=target<nums[m]:\n                r=m-1\n            else:l=m+1\n        else:\n            if nums[m]<target<=nums[r]:\n                l=m+1\n            else:r=m-1\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
     "count": 3,
-    "origin": "generated"
-  },
-  "206": {
-    "code": "def reverse_list_values(vals):\n    class Node:\n        def __init__(self, val, next=None):\n            self.val = val\n            # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    head = None\n    for v in reversed(vals):\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    while cur is not None:\n        nxt = cur.next\n        # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        prev = cur\n        # TODO 5：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    ans = []\n    while prev is not None:\n        # TODO 6：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        prev = prev.next\n    # TODO 7：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 7,
-    "origin": "generated"
-  },
-  "94": {
-    "code": "def inorder_values(tree):\n    ans = []\n    def dfs(node):\n        if node is None:\n            # TODO 1：写出正确的 return 语句（不要只填一个表达式）\n            pass\n        value, left, right = node\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        ans.append(value)\n        # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    dfs(tree)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 4,
-    "origin": "generated"
-  },
-  "102": {
-    "code": "def level_order(tree):\n    from collections import deque\n    if tree is None: return []\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    while q:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        for _ in range(len(q)):\n            value, left, right = q.popleft()\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            if left is not None: q.append(left)\n            if right is not None: q.append(right)\n        ans.append(level)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 4,
-    "origin": "generated"
-  },
-  "200": {
-    "code": "def num_islands(grid):\n    if not grid: return 0\n    a=[list(row) for row in grid]\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs(i,j):\n        if i<0 or i>=m or j<0 or j>=n or a[i][j]!='1':return\n        a[i][j]='0'\n        for di,dj in ((1,0),(-1,0),(0,1),(0,-1)):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    ans=0\n    for i in range(m):\n        for j in range(n):\n            if a[i][j]=='1':\n                # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n                dfs(i,j)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 4,
-    "origin": "generated"
-  },
-  "46": {
-    "code": "def permute(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs():\n        if len(path)==len(nums):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        for i in range(len(nums)):\n            if used[i]:continue\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            path.append(nums[i])\n            # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            path.pop()\n            # TODO 5：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs()\n    # TODO 6：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 6,
-    "origin": "generated"
-  },
-  "78": {
-    "code": "def subsets(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs(start):\n        ans.append(path.copy())\n        for i in range(start,len(nums)):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            dfs(i+1)\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs(0)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 4,
     "origin": "generated"
   },
   "35": {
@@ -1791,88 +1756,8 @@ window.PYCODE_V8_SCAFFOLDS = {
     "count": 3,
     "origin": "generated"
   },
-  "20": {
-    "code": "def valid_parentheses(s):\n    pairs={')':'(',']':'[','}':'{'}\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif not stack or stack[-1]!=pairs[ch]:\n            # TODO 2：写出正确的 return 语句（不要只填一个表达式）\n            pass\n        else:\n            stack.pop()\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "739": {
-    "code": "def daily_temperatures(t):\n    ans=[0]*len(t)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i,x in enumerate(t):\n        while stack and t[stack[-1]]<x:\n            j=stack.pop()\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        stack.append(i)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "215": {
-    "code": "def find_kth_largest(nums,k):\n    import heapq\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        heapq.heappush(heap,x)\n        if len(heap)>k:\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "121": {
-    "code": "def max_profit(prices):\n    low=float('inf')\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for price in prices:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        best=max(best,price-low)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "70": {
-    "code": "def climb_stairs(n):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for _ in range(n):\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "198": {
-    "code": "def rob(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        now=max(prev1,prev2+x)\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "322": {
-    "code": "def coin_change(coins,amount):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    dp[0]=0\n    for a in range(1,amount+1):\n        for c in coins:\n            if a>=c:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "300": {
-    "code": "def length_of_lis(nums):\n    from bisect import bisect_left\n    tails=[]\n    for x in nums:\n        # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        if i==len(tails):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        else:\n            tails[i]=x\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "62": {
-    "code": "def unique_paths(m,n):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(1,m):\n        for j in range(1,n):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "1143": {
-    "code": "def longest_common_subsequence(a,b):\n    m,n=len(a),len(b)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(1,m+1):\n        for j in range(1,n+1):\n            if a[i-1]==b[j-1]:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n            else:\n                dp[i][j]=max(dp[i-1][j],dp[i][j-1])\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "136": {
-    "code": "def single_number(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "49": {
-    "code": "def group_anagrams(strs):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for s in strs:\n        key=tuple(sorted(s))\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "128": {
-    "code": "def longest_consecutive(nums):\n    s=set(nums)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in s:\n        if x-1 not in s:\n            y=x\n            while y in s:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n            best=max(best,y-x)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "55": {
-    "code": "def can_jump(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i,x in enumerate(nums):\n        if i>far:\n            return False\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "416": {
-    "code": "def can_partition(nums):\n    total=sum(nums)\n    if total%2:return False\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    dp=[False]*(target+1)\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        for s in range(target,x-1,-1):\n            dp[s]=dp[s] or dp[s-x]\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "73": {
-    "code": "def set_zeroes(matrix):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(len(matrix)):\n        for j in range(len(matrix[0])):\n            if matrix[i][j]==0:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n    for i in range(len(matrix)):\n        for j in range(len(matrix[0])):\n            if i in rows or j in cols:\n                matrix[i][j]=0\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 3,
-    "origin": "generated"
-  },
-  "238": {
-    "code": "def product_except_self(nums):\n    n=len(nums)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(n):\n        ans[i]=left\n        # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    right=1\n    for i in range(n-1,-1,-1):\n        # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        right*=nums[i]\n    # TODO 5：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+  "39": {
+    "code": "def combination_sum(candidates,target):\n    nums=sorted(candidates)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs(start,remain):\n        if remain==0:\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        for i in range(start,len(nums)):\n            if nums[i]>remain:\n                break\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            dfs(i,remain-nums[i])\n            # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs(0,target)\n    # TODO 5：写出正确的 return 语句（不要只填一个表达式）\n    pass",
     "count": 5,
     "origin": "generated"
   },
@@ -1881,9 +1766,94 @@ window.PYCODE_V8_SCAFFOLDS = {
     "count": 5,
     "origin": "generated"
   },
-  "994": {
-    "code": "def oranges_rotting(grid):\n    from collections import deque\n    g=[row[:] for row in grid]\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(m):\n        for j in range(n):\n            if g[i][j]==2:q.append((i,j))\n            elif g[i][j]==1:fresh+=1\n    minutes=0\n    while q and fresh:\n        for _ in range(len(q)):\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            for di,dj in ((1,0),(-1,0),(0,1),(0,-1)):\n                x,y=i+di,j+dj\n                if 0<=x<m and 0<=y<n and g[x][y]==1:\n                    # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n                    pass\n                    fresh-=1\n                    # TODO 5：补上此处完整的 Python 语句（不要只填一个表达式）\n                    pass\n        minutes+=1\n    # TODO 6：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+  "46": {
+    "code": "def permute(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs():\n        if len(path)==len(nums):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        for i in range(len(nums)):\n            if used[i]:\n                continue\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            path.append(nums[i])\n            # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            path.pop()\n            # TODO 5：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs()\n    # TODO 6：写出正确的 return 语句（不要只填一个表达式）\n    pass",
     "count": 6,
+    "origin": "generated"
+  },
+  "49": {
+    "code": "def group_anagrams(strs):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for s in strs:\n        key=tuple(sorted(s))\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "53": {
+    "code": "def max_sub_array(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "55": {
+    "code": "def can_jump(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i,x in enumerate(nums):\n        if i>far:\n            return False\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "56": {
+    "code": "def merge_intervals(intervals):\n    intervals.sort(key=lambda x: x[0])\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for start, end in intervals:\n        if not ans or start > ans[-1][1]:\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        else:\n            ans[-1][1] = max(ans[-1][1], end)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "62": {
+    "code": "def unique_paths(m,n):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(1,m):\n        for j in range(1,n):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "70": {
+    "code": "def climb_stairs(n):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for _ in range(n):\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "73": {
+    "code": "def set_zeroes(matrix):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(len(matrix)):\n        for j in range(len(matrix[0])):\n            if matrix[i][j]==0:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n    for i in range(len(matrix)):\n        for j in range(len(matrix[0])):\n            if i in rows or j in cols:\n                matrix[i][j]=0\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "78": {
+    "code": "def subsets(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs(start):\n        ans.append(path.copy())\n        for i in range(start,len(nums)):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            dfs(i+1)\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs(0)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 4,
+    "origin": "generated"
+  },
+  "94": {
+    "code": "def inorder_values(tree):\n    ans = []\n    def dfs(node):\n        if node is None:\n            # TODO 1：写出正确的 return 语句（不要只填一个表达式）\n            pass\n        value, left, right = node\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        ans.append(value)\n        # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    dfs(tree)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 4,
+    "origin": "generated"
+  },
+  "102": {
+    "code": "def level_order(tree):\n    from collections import deque\n    if tree is None:\n        return []\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    while q:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        for _ in range(len(q)):\n            value, left, right = q.popleft()\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            if left is not None:\n                q.append(left)\n            if right is not None:\n                q.append(right)\n        ans.append(level)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 4,
+    "origin": "generated"
+  },
+  "121": {
+    "code": "def max_profit(prices):\n    low=float('inf')\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for price in prices:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        best=max(best,price-low)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "128": {
+    "code": "def longest_consecutive(nums):\n    s=set(nums)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in s:\n        if x-1 not in s:\n            y=x\n            while y in s:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n            best=max(best,y-x)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "136": {
+    "code": "def single_number(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "139": {
+    "code": "def word_break(s,word_dict):\n    words=set(word_dict)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(1,len(s)+1):\n        for j in range(i):\n            if dp[j] and s[j:i] in words:\n                dp[i]=True\n                break\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "198": {
+    "code": "def rob(nums):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        now=max(prev1,prev2+x)\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "200": {
+    "code": "def num_islands(grid):\n    if not grid:\n        return 0\n    a=[list(row) for row in grid]\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs(i,j):\n        if i<0 or i>=m or j<0 or j>=n or a[i][j]!='1':\n            return\n        a[i][j]='0'\n        for di,dj in ((1,0),(-1,0),(0,1),(0,-1)):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    ans=0\n    for i in range(m):\n        for j in range(n):\n            if a[i][j]=='1':\n                # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n                dfs(i,j)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 4,
+    "origin": "generated"
+  },
+  "206": {
+    "code": "def reverse_list_values(vals):\n    class Node:\n        def __init__(self, val, next=None):\n            self.val = val\n            # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    head = None\n    for v in reversed(vals):\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    while cur is not None:\n        nxt = cur.next\n        # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        prev = cur\n        # TODO 5：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    ans = []\n    while prev is not None:\n        # TODO 6：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        prev = prev.next\n    # TODO 7：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 7,
     "origin": "generated"
   },
   "207": {
@@ -1891,18 +1861,28 @@ window.PYCODE_V8_SCAFFOLDS = {
     "count": 6,
     "origin": "generated"
   },
-  "22": {
-    "code": "def generate_parenthesis(n):\n    ans=[]\n    def dfs(path,l,r):\n        if len(path)==2*n:\n            # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            # TODO 2：写出正确的 return 语句（不要只填一个表达式）\n            pass\n        if l<n:\n            dfs(path+'(',l+1,r)\n        if r<l:\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs('',0,0)\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
-    "count": 4,
+  "215": {
+    "code": "def find_kth_largest(nums,k):\n    import heapq\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        heapq.heappush(heap,x)\n        if len(heap)>k:\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
     "origin": "generated"
   },
-  "39": {
-    "code": "def combination_sum(candidates,target):\n    nums=sorted(candidates)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    def dfs(start,remain):\n        if remain==0:\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        for i in range(start,len(nums)):\n            if nums[i]>remain:break\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            dfs(i,remain-nums[i])\n            # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n    dfs(0,target)\n    # TODO 5：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+  "238": {
+    "code": "def product_except_self(nums):\n    n=len(nums)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(n):\n        ans[i]=left\n        # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n    right=1\n    for i in range(n-1,-1,-1):\n        # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        right*=nums[i]\n    # TODO 5：写出正确的 return 语句（不要只填一个表达式）\n    pass",
     "count": 5,
     "origin": "generated"
   },
-  "33": {
-    "code": "def search_rotated(nums,target):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    while l<=r:\n        # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        if nums[m]==target:return m\n        if nums[l]<=nums[m]:\n            if nums[l]<=target<nums[m]:r=m-1\n            else:l=m+1\n        else:\n            if nums[m]<target<=nums[r]:l=m+1\n            else:r=m-1\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+  "283": {
+    "code": "def move_zeroes(nums):\n    slow = 0\n    for fast in range(len(nums)):\n        if nums[fast] != 0:\n            # TODO 1：把非零数写入 slow 位置\n            pass\n            # TODO 2：移动 slow 指针\n            pass\n    # TODO 3：补充循环，把剩余位置全部变为零\n    return nums",
+    "count": 3,
+    "origin": "special"
+  },
+  "300": {
+    "code": "def length_of_lis(nums):\n    from bisect import bisect_left\n    tails=[]\n    for x in nums:\n        # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        if i==len(tails):\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        else:\n            tails[i]=x\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "322": {
+    "code": "def coin_change(coins,amount):\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    dp[0]=0\n    for a in range(1,amount+1):\n        for c in coins:\n            if a>=c:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
     "count": 3,
     "origin": "generated"
   },
@@ -1911,8 +1891,28 @@ window.PYCODE_V8_SCAFFOLDS = {
     "count": 3,
     "origin": "generated"
   },
-  "139": {
-    "code": "def word_break(s,word_dict):\n    words=set(word_dict)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(1,len(s)+1):\n        for j in range(i):\n            if dp[j] and s[j:i] in words:\n                dp[i]=True\n                break\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+  "416": {
+    "code": "def can_partition(nums):\n    total=sum(nums)\n    if total%2:\n        return False\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    dp=[False]*(target+1)\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        for s in range(target,x-1,-1):\n            dp[s]=dp[s] or dp[s-x]\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "560": {
+    "code": "def subarray_sum(nums, k):\n    count = {0: 1}\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for x in nums:\n        pre += x\n        # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n        pass\n        count[pre] = count.get(pre, 0) + 1\n    # TODO 4：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 4,
+    "origin": "generated"
+  },
+  "739": {
+    "code": "def daily_temperatures(t):\n    ans=[0]*len(t)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i,x in enumerate(t):\n        while stack and t[stack[-1]]<x:\n            j=stack.pop()\n            # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n        stack.append(i)\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 3,
+    "origin": "generated"
+  },
+  "994": {
+    "code": "def oranges_rotting(grid):\n    from collections import deque\n    g=[row[:] for row in grid]\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(m):\n        for j in range(n):\n            if g[i][j]==2:\n                q.append((i,j))\n            elif g[i][j]==1:\n                fresh+=1\n    minutes=0\n    while q and fresh:\n        for _ in range(len(q)):\n            # TODO 3：补上此处完整的 Python 语句（不要只填一个表达式）\n            pass\n            for di,dj in ((1,0),(-1,0),(0,1),(0,-1)):\n                x,y=i+di,j+dj\n                if 0<=x<m and 0<=y<n and g[x][y]==1:\n                    # TODO 4：补上此处完整的 Python 语句（不要只填一个表达式）\n                    pass\n                    fresh-=1\n                    # TODO 5：补上此处完整的 Python 语句（不要只填一个表达式）\n                    pass\n        minutes+=1\n    # TODO 6：写出正确的 return 语句（不要只填一个表达式）\n    pass",
+    "count": 6,
+    "origin": "generated"
+  },
+  "1143": {
+    "code": "def longest_common_subsequence(a,b):\n    m,n=len(a),len(b)\n    # TODO 1：补上此处完整的 Python 语句（不要只填一个表达式）\n    pass\n    for i in range(1,m+1):\n        for j in range(1,n+1):\n            if a[i-1]==b[j-1]:\n                # TODO 2：补上此处完整的 Python 语句（不要只填一个表达式）\n                pass\n            else:\n                dp[i][j]=max(dp[i-1][j],dp[i][j-1])\n    # TODO 3：写出正确的 return 语句（不要只填一个表达式）\n    pass",
     "count": 3,
     "origin": "generated"
   }
@@ -2536,9 +2536,40 @@ function renderHotDetail(){const x=itemMap.get(activeId),p=coreMap.get(activeId)
  container.querySelector('#blankCheck').onclick=()=>{const val=container.querySelector('#blankInput').value;const src=p.starter.replace('____',val);if(!val.trim()){container.querySelector('#blankFeedback').innerHTML='<div class="notice error">先输入你认为缺失的表达式。</div>';return}const normalized=s=>s.replace(/\s+/g,'').replace(/'/g,'"');const valid=normalized(val)===normalized(p.blankAnswer);
  if(valid){container.querySelector('#blankFeedback').innerHTML=`<div class="notice success"><b>格式正确，基础关键点掌握。</b> 此处应写 <code>${safe(val)}</code>。<br><b>为什么：</b>${safe(p.insight)}<br>下一关会用真实 Python 执行完整代码。</div>`;filled=true;recordStage(3);container.querySelector('#blankNext').classList.remove('hidden')}else{state.mistakes[activeId]=(state.mistakes[activeId]||0)+1;store();container.querySelector('#blankFeedback').innerHTML=`<div class="notice error"><b>还不符合预设写法。</b> 本关用于检查核心语法，可能不识别其它等价表达式；你也可以直接进入下一关，用真实 Python 测试你的版本。<p><b>参考方向：</b>${safe(p.concepts)}</p></div>`}
  };container.querySelector('#blankNext').onclick=()=>nextStage();}
- else{const independent=activeStage===4;const scaffold=scaffoldData[p.id]?.code||p.starter;const todoCount=scaffoldData[p.id]?.count||1;container.innerHTML=`<div class="detailcard"><h3>${independent?'独立从零写函数':'多处逻辑补全：从骨架恢复整个算法'}</h3><p><b>输入输出：</b>${safe(p.goal)}</p><p><b>函数名称：</b><code>${safe(p.fn)}</code>（自动测试会查找这个函数名；可添加辅助函数）</p>${independent?'<div class="explain">这一关不给完整模板。先自己决定变量、循环、分支、返回值的写法，再运行测试。先前可以回看概念关，但建议尽量不看标准答案。</div>':`<div class="explain"><b>第四关与第三关不同：</b>第三关只填一个表达式；本关有 <b>${todoCount} 处 TODO</b>，每处要补上<strong>一条或多条完整 Python 语句</strong>（赋值、更新状态、return、循环体等）。<br>请删除对应的 <code>pass</code>，写出真正逻辑并运行测试。可以保留给出的结构，也可以自己改写。只有运行结果通过测试才算完成。</div><details class="complexity-details"><summary>展开本关完整骨架的解题目标</summary><p>${safe(p.insight)}</p><p>测试将覆盖：${p.tests.map(t=>safe(t[0])).join('；')}</p></details>`}<p class="editorhelp">编辑快捷键：<kbd>Tab</kbd> 缩进 4 空格，<kbd>Shift+Tab</kbd> 减少缩进；<kbd>Enter</kbd> 自动继承上一行缩进，行尾 <code>:</code> 自动再缩进一级。</p><textarea id="hotEditor" class="editor" spellcheck="false" aria-label="Python 代码编辑器"></textarea><div class="toolbar"><button class="primary" id="runTests">▶ 运行 ${p.tests.length} 组测试</button><button class="outline" id="showHint">分级提示</button><button class="outline" id="showSolution">查看标准解答</button><button class="outline" id="copyCode">复制代码</button></div><div id="testFeedback" aria-live="polite"><div class="notice">第一次判题需联网下载 Pyodide。所有样例都在本地运行，不上传代码。<b>离线时仍可学习/编辑，但无法自动判题。</b></div></div><div class="toolbar"><button class="outline" id="toNext" style="display:none">${independent?'完成本题，去下一个重点题 →':'进入独立实现 →'}</button></div></div>`;
+ else{const independent=activeStage===4;const scaffold=scaffoldData[p.id]?.code||p.starter;const todoCount=scaffoldData[p.id]?.count||1;container.innerHTML=`<div class="detailcard"><h3>${independent?'独立从零写函数':'多处逻辑补全：从骨架恢复整个算法'}</h3><p><b>输入输出：</b>${safe(p.goal)}</p><p><b>函数名称：</b><code>${safe(p.fn)}</code>（自动测试会查找这个函数名；可添加辅助函数）</p>${independent?'<div class="explain">这一关不给完整模板。先自己决定变量、循环、分支、返回值的写法，再运行测试。先前可以回看概念关，但建议尽量不看标准答案。</div>':`<div class="explain"><b>第四关与第三关不同：</b>第三关只填一个表达式；本关有 <b>${todoCount} 处 TODO</b>，每处要补上<strong>一条或多条完整 Python 语句</strong>（赋值、更新状态、return、循环体等）。<br>请删除对应的 <code>pass</code>，写出真正逻辑并运行测试。可以保留给出的结构，也可以自己改写。只有运行结果通过测试才算完成。</div><details class="complexity-details"><summary>展开本关完整骨架的解题目标</summary><p>${safe(p.insight)}</p><p>测试将覆盖：${p.tests.map(t=>safe(t[0])).join('；')}</p></details>`}<p class="editorhelp">编辑快捷键：<kbd>Tab</kbd> 缩进 4 空格，<kbd>Shift+Tab</kbd> 减少缩进；<kbd>Enter</kbd> 自动继承上一行缩进，行尾 <code>:</code> 自动再缩进一级。</p><textarea id="hotEditor" class="editor" spellcheck="false" aria-label="Python 代码编辑器"></textarea><div class="toolbar"><button class="primary" id="runTests">▶ 运行 ${p.tests.length} 组测试</button><button class="outline" id="showHint">分级提示</button><button class="outline" id="showSolution">查看标准解答</button><button class="outline" id="copyCode">复制代码</button><button class="outline" id="formatCode" type="button">整理代码格式</button></div><div id="testFeedback" aria-live="polite"><div class="notice">第一次判题需联网下载 Pyodide。所有样例都在本地运行，不上传代码。<b>离线时仍可学习/编辑，但无法自动判题。</b></div></div><div class="toolbar"><button class="outline" id="toNext" style="display:none">${independent?'完成本题，去下一个重点题 →':'进入独立实现 →'}</button></div></div>`;
+
+ function readableEditorCode(source){
+  return source.split('\n').flatMap(line=>{
+   const m=line.match(/^(\s*)(if|elif)\s+(.+):\s*(return\b.*|break|continue|[\w.\[\]]+\s*(?:=|\+=|-=).*$|[\w.]+\(.+\).*$)/);
+   if(m)return [m[1]+m[2]+' '+m[3]+':',m[1]+'    '+m[4]];
+   const indent=(line.match(/^\s*/)||[''])[0];
+   const text=line.slice(indent.length);
+   if(/^(if|elif|for|while|def|class)\b/.test(text))return [line];
+   let pieces=[],part='',depth=0,quote='',escaped=false;
+   for(const ch of text){
+    if(quote){part+=ch;if(escaped)escaped=false;else if(ch==='\\')escaped=true;else if(ch===quote)quote='';continue;}
+    if(ch==='"'||ch==="'"){quote=ch;part+=ch;continue;}
+    if('([{'.includes(ch)){depth++;part+=ch;continue;}
+    if(')]}'.includes(ch)){depth--;part+=ch;continue;}
+    if(ch===';'&&depth===0){pieces.push(part);part='';continue;}
+    part+=ch;
+   }
+   pieces.push(part);
+   return pieces.length>1?pieces.filter(p=>p.trim()).map(p=>indent+p.trim()):[line];
+  }).join('\n');
+ }
  const editor=container.querySelector('#hotEditor');attachPythonEditor(editor);const draftKey=`v8draft:${activeId}:${activeStage}`;editor.value=localStorage.getItem(draftKey)??(independent?`def ${p.fn}(...):\n    # TODO: 根据题目自己完成参数与函数体\n    pass`:scaffold);
  editor.addEventListener('input',()=>{try{localStorage.setItem(draftKey,editor.value);window.dispatchEvent(new Event('pygym:data-changed'))}catch(e){window.PyGymSafety?.reportError(e.message)}});
+ container.querySelector('#formatCode').onclick=()=>{
+   const formatted=readableEditorCode(editor.value);
+   if(formatted===editor.value){
+     container.querySelector('#testFeedback').innerHTML='<div class="notice">没有检测到可安全展开的单行语句，当前代码保持不变。</div>';
+     return;
+   }
+   editor.value=formatted;
+   editor.dispatchEvent(new Event('input'));
+   container.querySelector('#testFeedback').innerHTML='<div class="notice success">已整理代码并自动保存，请再检查运行结果。</div>';
+ };
  let hints=0,solutionShown=false;
  container.querySelector('#showHint').onclick=()=>{hints++;const h=container.querySelector('#testFeedback');if(hints===1){h.innerHTML=`<div class="notice"><b>提示 1 · 思路</b><p>${safe(p.insight)}</p></div>`}else if(hints===2){h.innerHTML=`<div class="notice"><b>提示 2 · 常见边界</b><p>${safe(p.pitfalls)}</p><p>函数必须叫 <code>${safe(p.fn)}</code>。</p></div>`}else{h.innerHTML=`<div class="notice"><b>提示 3 · 代码骨架</b>${snip(p.starter)}</div>`}};
  container.querySelector('#showSolution').onclick=()=>{if(!solutionShown){container.querySelector('#testFeedback').innerHTML=`<div class="notice"><b>参考答案（仅供复盘，直接查看不会计为完成）</b>${snip(p.solution)}<p>${safe(p.insight)}</p></div>`;solutionShown=true}else{container.querySelector('#testFeedback').innerHTML='<div class="notice">参考答案已隐藏。尝试自己重写后运行测试。</div>';solutionShown=false}};
